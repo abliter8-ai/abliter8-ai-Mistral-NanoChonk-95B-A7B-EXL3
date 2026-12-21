@@ -1,0 +1,90 @@
+{
+  "blend": "blended (0.50 bmain + 0.50 public)",
+  "tier1": {
+    "name": "tier1_tf",
+    "achieved_bpw": 3.0207,
+    "head_bits": 8,
+    "stored_expert_bpw": 2.92,
+    "active_read_weighted_expert_bpw": 3.4262,
+    "expert_pair_counts": {
+      "2.0": "4014 (28.0%)",
+      "2.5": "2581 (18.0%)",
+      "3.0": "2293 (16.0%)",
+      "3.5": "2581 (18.0%)",
+      "4.0": "2867 (20.0%)"
+    },
+    "active_read_share_pct_by_bpw": {
+      "2.0": 8.3,
+      "2.5": 11.11,
+      "3.0": 13.38,
+      "3.5": 21.45,
+      "4.0": 45.75
+    },
+    "sizes_gib": {
+      "routed_experts_gib": 30.92,
+      "dense_trunk_gib": 2.227,
+      "lm_head_gib": 0.75,
+      "mtp_gib": 1.282,
+      "vision_gib": 0.368,
+      "gpu_resident_no_mtp_gib": 33.947,
+      "gpu_resident_with_mtp_gib": 35.228,
+      "total_checkpoint_disk_gib": 37.096
+    }
+  },
+  "tier1_v2": {
+    "name": "tier1_v2_25floor",
+    "achieved_bpw": 3.1558,
+    "head_bits": 6,
+    "stored_expert_bpw": 3.06,
+    "active_read_weighted_expert_bpw": 3.4677,
+    "expert_pair_counts": {
+      "2.5": "6595 (46.0%)",
+      "3.0": "2293 (16.0%)",
+      "3.5": "2581 (18.0%)",
+      "4.0": "2867 (20.0%)"
+    },
+    "active_read_share_pct_by_bpw": {
+      "2.5": 19.42,
+      "3.0": 13.38,
+      "3.5": 21.45,
+      "4.0": 45.75
+    },
+    "sizes_gib": {
+      "routed_experts_gib": 32.39,
+      "dense_trunk_gib": 2.227,
+      "lm_head_gib": 0.563,
+      "mtp_gib": 1.282,
+      "vision_gib": 0.368,
+      "gpu_resident_no_mtp_gib": 35.229,
+      "gpu_resident_with_mtp_gib": 36.511,
+      "total_checkpoint_disk_gib": 38.379
+    }
+  },
+  "tier2": {
+    "name": "tier2_24g",
+    "achieved_bpw": 2.1833,
+    "head_bits": 6,
+    "stored_expert_bpw": 2.09,
+    "active_read_weighted_expert_bpw": 2.2587,
+    "expert_pair_counts": {
+      "2.0": "12329 (86.0%)",
+      "2.5": "1434 (10.0%)",
+      "3.0": "573 (4.0%)"
+    },
+    "active_read_share_pct_by_bpw": {
+      "2.0": 63.55,
+      "2.5": 21.15,
+      "3.0": 15.29
+    },
+    "sizes_gib": {
+      "routed_experts_gib": 22.205,
+      "dense_trunk_gib": 1.826,
+      "lm_head_gib": 0.563,
+      "mtp_gib": 0.907,
+      "vision_gib": 0.368,
+      "gpu_resident_no_mtp_gib": 24.643,
+      "gpu_resident_with_mtp_gib": 25.55,
+      "total_checkpoint_disk_gib": 27.418
+    }
+  }
+}

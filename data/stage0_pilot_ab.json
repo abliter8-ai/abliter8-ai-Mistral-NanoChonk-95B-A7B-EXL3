@@ -1,0 +1,56 @@
+{
+  "pilot_blocks": [
+    3,
+    10,
+    22,
+    33
+  ],
+  "pilot_numel": 13985906688,
+  "arm_a": {
+    "arm": "gsq_rco_tier1",
+    "elapsed_sec": 267.6,
+    "indomain_heldout": {
+      "tokens": 30359,
+      "kld_mean": 0.006927,
+      "kld_median": 0.000967,
+      "kld_p90": 0.017288,
+      "ppl": 1.5585
+    },
+    "ood_wikitext2": {
+      "tokens": 32752,
+      "kld_mean": 0.00731,
+      "kld_median": 0.001912,
+      "kld_p90": 0.01415,
+      "ppl": 6.4447
+    }
+  },
+  "arm_b": {
+    "arm": "uniform_turboderp_3.12",
+    "elapsed_sec": 257.8,
+    "indomain_heldout": {
+      "tokens": 30359,
+      "kld_mean": 0.007942,
+      "kld_median": 0.001668,
+      "kld_p90": 0.021336,
+      "ppl": 1.56209
+    },
+    "ood_wikitext2": {
+      "tokens": 32752,
+      "kld_mean": 0.008927,
+      "kld_median": 0.005241,
+      "kld_p90": 0.019352,
+      "ppl": 6.44782
+    }
+  },
+  "indomain_kld_reduction_pct": 12.78,
+  "ood_kld_reduction_pct": 18.11,
+  "STAGE0_GATE_PASS": true,
+  "pilot_subset_arm_a_bpw_unamortized_head": 3.2722,
+  "pilot_subset_arm_b_bpw_unamortized_head": 3.1278,
+  "full_model_arm_a_bpw": 3.0207,
+  "full_model_arm_b_bpw": 3.1169,
+  "pilot_4block_expert_bpw_a": 2.9158,
+  "pilot_4block_expert_bpw_b": 3.0,
+  "indomain_median_kld_reduction_pct": 42.03,
+  "ood_median_kld_reduction_pct": 63.52
+}
