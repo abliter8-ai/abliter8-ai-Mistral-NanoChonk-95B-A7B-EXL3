@@ -1,0 +1,251 @@
+{
+  "version": 2,
+  "repo": "abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-EXL3",
+  "revision": "7c78ece3ef986a03373e48974c875e3fa1e924f5",
+  "reviewed_on": "2026-12-26",
+  "title": "NemoChonk Nano EXL3 recipes",
+  "type": "quantisation recipes, build scripts and runtime patch",
+  "description": "Per-expert EXL3 recipes, build scripts and a TensorFold patch for NemoChonk Nano 95B, in three sizes from 25 to 35 GiB.",
+  "hero": {
+    "display": "EXL3 recipes",
+    "subtitle": "NemoChonk Nano 95B  /  GSQ-RCO",
+    "platform": "ExLlamaV3  /  TensorFold",
+    "provider_icon": "model.mistral",
+    "platform_icon": "platform.nvidia",
+    "expert_count": 512,
+    "experts_per_token": 10,
+    "source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "alt": "EXL3 recipes for NemoChonk Nano 95B. Ten of 512 experts are selected for each token in one specialist layer. The positions are illustrative."
+  },
+  "purpose": "Check, rebuild or adapt the three public EXL3 files of **NemoChonk Nano 95B**. Each recipe gives every specialist network in the model its own precision, so the most used ones keep more of it. You get the exact recipes, the routing counts behind them, the build and test scripts, and the TensorFold patch that runs the files.",
+  "limitations": "The recipe generator runs on any machine with Python 3. A full conversion needs the unquantised weights, ExLlamaV3 and large NVIDIA GPUs. The published recipes also used routing counts that are not in this repository, so a rebuild from the public counts gives the same sizes with a different choice of experts. The TensorFold patch needs a pinned TensorFold commit.",
+  "support": [
+    {
+      "system": "Recipe generator · Python 3, standard library only",
+      "status": "Run for this review on macOS with Python 3.14",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-EXL3/blob/7c78ece3ef986a03373e48974c875e3fa1e924f5/scripts/build_exl3_recipes.py#L18-L26"
+    },
+    {
+      "system": "Full conversion · 4× RTX PRO 6000 Blackwell (96 GB each) · ExLlamaV3",
+      "status": "Built by the project. Not run for this review",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-EXL3/blob/7c78ece3ef986a03373e48974c875e3fa1e924f5/scripts/run_tier1_v2.sh#L1-L4"
+    },
+    {
+      "system": "TensorFold at 324472fb (2026-12-20) with the patch",
+      "status": "The patch applies. The build was not run for this review",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-EXL3/blob/7c78ece3ef986a03373e48974c875e3fa1e924f5/patches/tensorfold_nemochonk_exl3.patch"
+    },
+    {
+      "system": "TensorFold main at 8940a575 (2026-12-26)",
+      "status": "The patch does not apply",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-EXL3/blob/7c78ece3ef986a03373e48974c875e3fa1e924f5/scripts/run_tier1_v2.sh#L37-L42"
+    },
+    {
+      "system": "Conversion on other GPU makes",
+      "status": "Untested",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-EXL3/blob/7c78ece3ef986a03373e48974c875e3fa1e924f5/scripts/run_tier1_v2.sh#L1-L4"
+    }
+  ],
+  "checks": [
+    {
+      "requires": "You need Git and Python 3. No GPU, weights or extra packages are needed. The run takes a few seconds and writes about 5 MB.",
+      "command": "git clone https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-EXL3.git\ncd abliter8-ai-Mistral-NanoChonk-95B-A7B-EXL3\ngit checkout --detach 7c78ece3ef986a03373e48974c875e3fa1e924f5\npython3 scripts/build_exl3_recipes.py \\\n  --public-counts data/public_expert_counts.tsv \\\n  --out-dir ./rebuilt-recipes",
+      "expected": "The folder `rebuilt-recipes` holds three YAML recipes and `recipe_summary.json`. The summary reports `\"blend\": \"public-only\"` and `achieved_bpw` values of 3.0207, 3.1558 and 2.1833, the same as the published recipes.",
+      "status": "Run on 2026-12-26 at this revision with Python 3.14 on macOS. The three totals matched.",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-EXL3/blob/7c78ece3ef986a03373e48974c875e3fa1e924f5/scripts/build_exl3_recipes.py#L395-L398"
+    },
+    {
+      "requires": "Continue from the checkout above. The first line moves to its parent directory. You need Git and about 450 MB for one TensorFold snapshot. Nothing is built.",
+      "command": "cd ..\nmkdir TensorFold && git -C TensorFold init -q\ngit -C TensorFold fetch -q --depth 1 https://github.com/ashhart/TensorFold.git 324472fbd5eb5c140493b6a5072267a04631f783\ngit -C TensorFold checkout -q --detach FETCH_HEAD\ngit -C TensorFold apply --check \"$PWD/abliter8-ai-Mistral-NanoChonk-95B-A7B-EXL3/patches/tensorfold_nemochonk_exl3.patch\" && echo \"patch applies\"",
+      "expected": "The last line is `patch applies`. An error that names a file means the TensorFold commit is not the pinned one.",
+      "status": "Run on 2026-12-26. The patch applied at 324472fb and failed on upstream main at 8940a575.",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-EXL3/blob/7c78ece3ef986a03373e48974c875e3fa1e924f5/patches/tensorfold_nemochonk_exl3.patch"
+    }
+  ],
+  "charts": {
+    "fidelity": {
+      "type": "bars",
+      "title": "Divergence by file",
+      "caption": "NemoChonk Nano 95B · EXL3 · WikiText-2 · Same scoring pass",
+      "alt": "The 3.16 bpw file has the lowest median divergence, 0.01042 at 35.31 GiB. The 3.02 bpw file and the uniform 3.12 bpw file follow at a similar size. The 2.18 bpw file is about 10 GiB smaller and diverges about four times as much.",
+      "method": "All four files were scored in one pass against the unquantised model on WikiText-2 (`wikitext-2-raw-v1`, 20 × 2,048 = 40,960 tokens). Size is the text weight size from the same table. Kullback–Leibler divergence (KLD) measures how far the token probabilities moved from the reference. It cannot tell you how many tasks the model completes.",
+      "source": "https://huggingface.co/abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw/blob/1f0b101c6df2b07853b446a8d82c9601415f8d0c/README.md",
+      "source_label": "Model card, paired KLD table",
+      "takeaway": "The 2.18 bpw file saves about 10.6 GiB and moves the median about four times further from the original model. At about 35 GiB the per-expert recipe has a lower median than the uniform file. Test the file on tasks that matter to you.",
+      "rows": [
+        {
+          "label": "3.16 bpw (Tier 1 v2)",
+          "short": "3.16 bpw",
+          "hint": "35.31 GiB",
+          "size": "35.31 GiB",
+          "kld": 0.01042,
+          "size_gib": 35.31
+        },
+        {
+          "label": "3.02 bpw (Tier 1)",
+          "short": "3.02 bpw",
+          "hint": "34.03 GiB",
+          "size": "34.03 GiB",
+          "kld": 0.01272,
+          "size_gib": 34.03
+        },
+        {
+          "label": "Uniform 3.12 bpw (turboderp)",
+          "short": "Uniform 3.12",
+          "hint": "34.74 GiB",
+          "size": "34.74 GiB",
+          "kld": 0.01338,
+          "size_gib": 34.74
+        },
+        {
+          "label": "2.18 bpw (Tier 2)",
+          "short": "2.18 bpw",
+          "hint": "24.72 GiB",
+          "size": "24.72 GiB",
+          "kld": 0.04047,
+          "size_gib": 24.72
+        }
+      ],
+      "unit": "median KLD",
+      "better": "lower",
+      "places": 5,
+      "row_title": "File",
+      "series": [
+        {
+          "key": "kld",
+          "label": "Median KLD"
+        }
+      ],
+      "columns": [
+        {
+          "key": "size",
+          "label": "Text weights"
+        }
+      ]
+    }
+  },
+  "recipes": [
+    {
+      "tier": "Tier 1 v2",
+      "file": "recipes/recipe_tier1_v2_25floor.yaml",
+      "achieved_bpw": 3.1558,
+      "head_bits": 6,
+      "text_gib": 35.229,
+      "with_mtp_gib": 36.511,
+      "wikitext2_kld_mean": 0.02747,
+      "wikitext2_kld_median": 0.01042,
+      "wikitext2_kld_p99": 0.30302
+    },
+    {
+      "tier": "Tier 1",
+      "file": "recipes/recipe_tier1_tf.yaml",
+      "achieved_bpw": 3.0207,
+      "head_bits": 8,
+      "text_gib": 33.947,
+      "with_mtp_gib": 35.228,
+      "wikitext2_kld_mean": 0.0371,
+      "wikitext2_kld_median": 0.01272,
+      "wikitext2_kld_p99": 0.43987
+    },
+    {
+      "tier": "Tier 2",
+      "file": "recipes/recipe_tier2_24g.yaml",
+      "achieved_bpw": 2.1833,
+      "head_bits": 6,
+      "text_gib": 24.643,
+      "with_mtp_gib": 25.55,
+      "wikitext2_kld_mean": 0.0932,
+      "wikitext2_kld_median": 0.04047
+    }
+  ],
+  "uniform_reference": {
+    "name": "turboderp sc_3.12bpw",
+    "text_gib": 34.74,
+    "wikitext2_kld_mean": 0.02529,
+    "wikitext2_kld_median": 0.01338,
+    "wikitext2_kld_p99": 0.20564,
+    "source": "https://huggingface.co/abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw/blob/1f0b101c6df2b07853b446a8d82c9601415f8d0c/README.md"
+  },
+  "public_only_rebuild": {
+    "note": "Expert pairs that get a different bit width when the recipes are rebuilt from the public counts alone. Totals and dense tensors do not change.",
+    "expert_pairs_total": 14336,
+    "changed": {
+      "tier1_v2": 5633,
+      "tier1": 7319,
+      "tier2": 1866
+    },
+    "status": "Computed on 2026-12-26 at this revision."
+  },
+  "router_stability": {
+    "public_tokens": 196608,
+    "mean_spearman": 0.2242,
+    "min_spearman": 0.0024,
+    "max_spearman": 0.6601,
+    "mean_top25pct_overlap": 0.3689,
+    "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-EXL3/blob/7c78ece3ef986a03373e48974c875e3fa1e924f5/data/router_stability.json"
+  },
+  "stage0_pilot": {
+    "blocks": [
+      3,
+      10,
+      22,
+      33
+    ],
+    "recipe": {
+      "heldout_kld_mean": 0.006927,
+      "wikitext2_kld_mean": 0.00731,
+      "full_model_bpw": 3.0207,
+      "pilot_subset_bpw": 3.2722
+    },
+    "uniform": {
+      "heldout_kld_mean": 0.007942,
+      "wikitext2_kld_mean": 0.008927,
+      "full_model_bpw": 3.1169,
+      "pilot_subset_bpw": 3.1278
+    },
+    "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-EXL3/blob/7c78ece3ef986a03373e48974c875e3fa1e924f5/data/stage0_pilot_ab.json"
+  },
+  "tensorfold_patch": {
+    "applies_at": "324472fbd5eb5c140493b6a5072267a04631f783",
+    "fails_at": "8940a5756e10211f59e94b104d6dcbbda04adddc",
+    "checked_on": "2026-12-26",
+    "files_changed": 14
+  },
+  "protocol": {
+    "status": "Divergence figures are reported by the project in the model card and in data/stage0_pilot_ab.json. No GPU run was made for this review."
+  },
+  "licence": "MIT + NO CLAUDE License (MITNC-1.0) for the scripts, recipes and documents. Derived weights stay under the Mistral 5 Ecosystem Open-Weight Licence.",
+  "revision_url": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-EXL3/tree/7c78ece3ef986a03373e48974c875e3fa1e924f5",
+  "assets_used": [
+    {
+      "id": "brand.wordmark",
+      "label": "abliter8 wordmark",
+      "url": "https://artifacts.abliter8.ai/assets/brand/logo-mark-red.png",
+      "sha256": "dd7c0ec2e9eec30e8b734c358a84d4604dcb39a8a75f5458803ba7743d1265da"
+    },
+    {
+      "id": "brand.bitcount",
+      "label": "Bitcount Grid Single",
+      "url": "https://artifacts.abliter8.ai/assets/fonts/BitcountGridSingle.ttf",
+      "sha256": "34b019141e782d148ae1b71efc6966a27c5af9ad2a5d27f1e3e3de45cfc1b25a"
+    },
+    {
+      "id": "brand.github-sharing-card",
+      "label": "GitHub social template",
+      "url": "https://artifacts.abliter8.ai/a8-github/github-sharing-card.png",
+      "sha256": "723363f90af33cdf1d07322d082a66f4e2595d1f26edc75b935e9084bc351ea3"
+    },
+    {
+      "id": "platform.nvidia",
+      "label": "NVIDIA",
+      "url": "https://get.abliter8.ai/doc-assets/other_icons/abliter8-nvidia.png",
+      "sha256": "7c1b7bfd4aea221e55ca7711d459d4bc2f7574dd16439a5fbe074c0393581d80"
+    },
+    {
+      "id": "model.mistral",
+      "label": "Mistral",
+      "url": "https://get.abliter8.ai/doc-assets/other_icons/mistral.png",
+      "sha256": "08168d8c61688cbd999b7553deba0c382096301ea0f36ef2797c3cd889b049d8"
+    }
+  ]
+}
